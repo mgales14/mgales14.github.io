@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morgan Gales — Hardware Design Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bp-bg: #f0f4f8;
+    --bp-line: #b8cce4;
+    --bp-dark: #0d2a4a;
+    --bp-mid: #1e4d7b;
+    --bp-accent: #2d7dd2;
+    --bp-accent2: #e8a020;
+    --bp-paper: #e8eef5;
+    --bp-grid: rgba(100,140,180,0.18);
+    --bp-text: #0d2a4a;
+    --bp-muted: #4a6a8a;
+    --bp-white: #f8fafc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bp-bg);
+    color: var(--bp-text);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--bp-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    padding: 60px 0 40px;
+    border-bottom: 1.5px solid var(--bp-line);
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--bp-accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .hero-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 62px;
+    font-weight: 700;
+    color: var(--bp-dark);
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--bp-mid);
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11.5px;
+    color: var(--bp-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-meta span::before { content: '▸'; color: var(--bp-accent); font-size: 10px; }
+
+  .hero-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 8px 18px;
+    border: 1px solid var(--bp-accent);
+    color: var(--bp-accent);
+    text-decoration: none;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .hero-btn:hover { background: var(--bp-accent); color: #fff; }
+  .hero-btn.gold { border-color: var(--bp-accent2); color: var(--bp-accent2); }
+  .hero-btn.gold:hover { background: var(--bp-accent2); color: #fff; }
+
+  .hero-corner {
+    position: absolute;
+    right: 0; top: 60px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--bp-line);
+    text-align: right;
+    line-height: 2;
+    border: 0.5px solid var(--bp-line);
+    padding: 10px 14px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 52px; }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10.5px;
+    color: var(--bp-accent);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--bp-accent); }
+  .section-label::after  { content: ''; flex: 1; height: 0.5px; background: var(--bp-line); }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 52px;
+  }
+
+  .stat-box {
+    background: var(--bp-white);
+    border: 0.5px solid var(--bp-line);
+    border-radius: 6px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bp-dark);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-num .unit { font-size: 18px; color: var(--bp-accent); }
+  .stat-label { font-family: 'Share Tech Mono', monospace; font-size: 9.5px; color: var(--bp-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SCHEMATIC STRIP ── */
+  .schematic-strip {
+    background: var(--bp-white);
+    border: 0.5px solid var(--bp-line);
+    border-radius: 6px;
+    padding: 20px 24px 14px;
+    margin-bottom: 52px;
+    overflow: hidden;
+  }
+
+  .schematic-strip svg { width: 100%; height: 80px; display: block; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .skill-chip {
+    background: var(--bp-white);
+    border: 0.5px solid var(--bp-line);
+    border-radius: 4px;
+    padding: 12px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-chip::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--bp-accent); }
+  .skill-chip.gold::before { background: var(--bp-accent2); }
+  .skill-name { font-size: 13px; font-weight: 600; color: var(--bp-dark); margin-bottom: 3px; }
+  .skill-sub { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--bp-muted); }
+
+  /* ── PROJECTS ── */
+  .project-card {
+    background: var(--bp-white);
+    border: 0.5px solid var(--bp-line);
+    border-radius: 6px;
+    padding: 26px 28px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .project-card:hover { border-color: var(--bp-accent); box-shadow: 0 2px 20px rgba(45,125,210,0.08); }
+
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+
+  .project-id {
+    font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--bp-accent);
+    background: rgba(45,125,210,0.08); border: 0.5px solid rgba(45,125,210,0.3);
+    border-radius: 3px; padding: 3px 10px;
+  }
+
+  .project-status { font-family: 'Share Tech Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 3px; }
+  .status-complete { color: #1a6b3a; background: rgba(26,107,58,0.08); border: 0.5px solid rgba(26,107,58,0.3); }
+  .status-active   { color: #b36200; background: rgba(232,160,32,0.10); border: 0.5px solid rgba(232,160,32,0.4); }
+
+  .project-title { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 600; color: var(--bp-dark); margin-bottom: 4px; line-height: 1.2; }
+  .project-org   { font-size: 13px; color: var(--bp-muted); margin-bottom: 14px; font-weight: 400; }
+  .project-desc  { font-size: 14px; color: var(--bp-text); line-height: 1.7; margin-bottom: 16px; }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { font-family: 'Share Tech Mono', monospace; font-size: 10px; background: var(--bp-paper); color: var(--bp-mid); border: 0.5px solid var(--bp-line); border-radius: 3px; padding: 3px 9px; }
+
+  .project-link { margin-top: 14px; }
+  .project-link a { font-family: 'Share Tech Mono', monospace; font-size: 10.5px; color: var(--bp-accent); text-decoration: none; border-bottom: 0.5px solid transparent; transition: border-color 0.15s; }
+  .project-link a:hover { border-bottom-color: var(--bp-accent); }
+  .project-link a::after { content: ' →'; }
+
+  /* ── CONTACT / FOOTER ── */
+  .footer {
+    border-top: 1.5px solid var(--bp-line);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .contact-info { font-family: 'Share Tech Mono', monospace; font-size: 11.5px; color: var(--bp-muted); line-height: 2.2; }
+  .contact-info a { color: var(--bp-accent); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+
+  .revision-box { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--bp-muted); text-align: right; line-height: 2; border: 0.5px solid var(--bp-line); padding: 10px 16px; border-radius: 4px; }
+
+  /* corner marks */
+  .cm { position: fixed; width: 16px; height: 16px; border-color: var(--bp-line); border-style: solid; opacity: 0.5; z-index: 2; }
+  .cm-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .cm-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .cm-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .cm-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  @media (max-width: 640px) {
+    .hero-name { font-size: 42px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-corner { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cm cm-tl"></div>
+<div class="cm cm-tr"></div>
+<div class="cm cm-bl"></div>
+<div class="cm cm-br"></div>
+
+<main class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-tag">KiCAD Portfolio — REV 2025.A</p>
+    <h1 class="hero-name">Morgan Gales</h1>
+    <p class="hero-title">Hardware Design Engineer &nbsp;·&nbsp; Ford Motor Company</p>
+    <div class="hero-meta">
+      <span>Electronic Circuit Design</span>
+      <span>SPICE / PSpice Simulation</span>
+      <span>PCB Layout &amp; DFM</span>
+      <span>Automotive-Grade Systems</span>
+    </div>
+    <div class="hero-links">
+      <a class="hero-btn" href="https://github.com/mgales14" target="_blank" rel="noopener">GitHub</a>
+      <a class="hero-btn" href="https://www.linkedin.com/in/morgangales" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hero-btn gold" href="mailto:morgangales@icloud.com">Contact</a>
+    </div>
+    <div class="hero-corner">
+      DRAWN BY: M.GALES<br>
+      CHECKED BY: FORD PDG<br>
+      DATE: 2025<br>
+      SHEET: 1 OF 1
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num">7<span class="unit">+</span></div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-box"><div class="stat-num">40<span class="unit">+</span></div><div class="stat-label">PCB Designs</div></div>
+    <div class="stat-box"><div class="stat-num">12<span class="unit">+</span></div><div class="stat-label">Simulations Run</div></div>
+    <div class="stat-box"><div class="stat-num">AEC<span class="unit" style="font-size:14px">-Q</span></div><div class="stat-label">Qualified Builds</div></div>
+  </div>
+
+  <!-- SCHEMATIC STRIP -->
+  <div class="schematic-strip">
+    <p class="section-label" style="margin-bottom:14px">Signal chain reference</p>
+    <svg viewBox="0 0 820 80" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+      <line x1="40" y1="40" x2="72" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="30" y1="47" x2="40" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="30" y1="47" x2="30" y2="62" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="23" y1="62" x2="37" y2="62" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="25" y1="66" x2="35" y2="66" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="27" y1="70" x2="33" y2="70" stroke="#2d7dd2" stroke-width="1.2"/>
+      <rect x="72" y="33" width="38" height="14" rx="1" stroke="#2d7dd2" stroke-width="1.2"/>
+      <text x="91" y="43" font-family="Share Tech Mono,monospace" font-size="9" fill="#2d7dd2" text-anchor="middle">R1</text>
+      <line x1="110" y1="40" x2="140" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="140" y1="26" x2="140" y2="54" stroke="#2d7dd2" stroke-width="1.5"/>
+      <line x1="147" y1="26" x2="147" y2="54" stroke="#2d7dd2" stroke-width="1.5"/>
+      <line x1="147" y1="40" x2="170" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="140" y1="40" x2="140" y2="62" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="132" y1="62" x2="148" y2="62" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="134" y1="66" x2="146" y2="66" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="136" y1="70" x2="144" y2="70" stroke="#2d7dd2" stroke-width="1.2"/>
+      <text x="143" y="22" font-family="Share Tech Mono,monospace" font-size="8" fill="#4a6a8a" text-anchor="middle">C1</text>
+      <polygon points="170,22 170,58 206,40" stroke="#2d7dd2" stroke-width="1.2" fill="rgba(45,125,210,0.05)"/>
+      <line x1="206" y1="40" x2="234" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <text x="183" y="44" font-family="Share Tech Mono,monospace" font-size="9" fill="#2d7dd2" text-anchor="middle">U1</text>
+      <path d="M234,40 q9,-14 18,0 q9,-14 18,0 q9,-14 18,0" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="288" y1="40" x2="316" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <rect x="316" y="24" width="66" height="32" rx="1" stroke="#2d7dd2" stroke-width="1.2" fill="rgba(45,125,210,0.04)"/>
+      <text x="349" y="43" font-family="Share Tech Mono,monospace" font-size="9" fill="#2d7dd2" text-anchor="middle">MCU</text>
+      <line x1="382" y1="40" x2="410" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="410" y1="24" x2="410" y2="56" stroke="#2d7dd2" stroke-width="1.5"/>
+      <line x1="398" y1="40" x2="410" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="410" y1="32" x2="430" y2="20" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="410" y1="48" x2="430" y2="60" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="430" y1="20" x2="430" y2="10" stroke="#2d7dd2" stroke-width="1.2"/>
+      <line x1="430" y1="60" x2="430" y2="70" stroke="#2d7dd2" stroke-width="1.2"/>
+      <text x="442" y="42" font-family="Share Tech Mono,monospace" font-size="8" fill="#4a6a8a">Q1</text>
+      <line x1="460" y1="40" x2="484" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <rect x="484" y="33" width="38" height="14" rx="1" stroke="#2d7dd2" stroke-width="1.2"/>
+      <text x="503" y="43" font-family="Share Tech Mono,monospace" font-size="9" fill="#2d7dd2" text-anchor="middle">R2</text>
+      <line x1="522" y1="40" x2="550" y2="40" stroke="#2d7dd2" stroke-width="1.2"/>
+      <rect x="550" y="26" width="20" height="28" rx="1" stroke="#2d7dd2" stroke-width="1.2"/>
+      <circle cx="560" cy="34" r="2.5" fill="#2d7dd2"/>
+      <circle cx="560" cy="46" r="2.5" fill="#2d7dd2"/>
+      <text x="578" y="42" font-family="Share Tech Mono,monospace" font-size="8" fill="#4a6a8a">J1</text>
+      <text x="40" y="24" font-family="Share Tech Mono,monospace" font-size="9" fill="#e8a020">VCC +12V</text>
+      <line x1="40" y1="27" x2="40" y2="40" stroke="#e8a020" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="610" y="38" font-family="Share Tech Mono,monospace" font-size="9" fill="#4a6a8a">NET: SIG_OUT</text>
+      <line x1="605" y1="40" x2="780" y2="40" stroke="#2d7dd2" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <polygon points="780,37 790,40 780,43" fill="#2d7dd2"/>
+    </svg>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <p class="section-label">Core competencies</p>
+    <div class="skills-grid">
+      <div class="skill-chip"><div class="skill-name">KiCAD 7 / 8</div><div class="skill-sub">Schematic · PCB · 3D</div></div>
+      <div class="skill-chip"><div class="skill-name">SPICE Simulation</div><div class="skill-sub">Transient · AC · DC</div></div>
+      <div class="skill-chip"><div class="skill-name">Automotive ECUs</div><div class="skill-sub">AEC-Q100 / ISO 26262</div></div>
+      <div class="skill-chip gold"><div class="skill-name">Ford FMEA</div><div class="skill-sub">Design &amp; Process</div></div>
+      <div class="skill-chip"><div class="skill-name">Signal Integrity</div><div class="skill-sub">Differential pairs · EMI</div></div>
+      <div class="skill-chip"><div class="skill-name">Power Electronics</div><div class="skill-sub">Buck · Boost · LDO</div></div>
+      <div class="skill-chip"><div class="skill-name">CAN / LIN / SPI</div><div class="skill-sub">Automotive protocols</div></div>
+      <div class="skill-chip gold"><div class="skill-name">DFM / DFA</div><div class="skill-sub">Manufacturability</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <p class="section-label">Selected projects</p>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-id">PRJ-001 · FORD-PDG</span>
+        <span class="project-status status-complete">VERIFIED ✓</span>
+      </div>
+      <h2 class="project-title">Body Control Module (BCM) — Revision 4</h2>
+      <p class="project-org">Ford Motor Company · Vehicle Electronics Group</p>
+      <p class="project-desc">Designed and laid out a 6-layer BCM for interior lighting, door lock actuation, and window motor control. Performed full SPICE transient simulation across −40°C to +125°C to validate MOSFET switching and inductive load clamping. DRC and ERC clean at tape-out. Board passes AEC-Q100 qualification.</p>
+      <div class="project-tags">
+        <span class="tag">KiCAD 8</span><span class="tag">6-layer PCB</span><span class="tag">SPICE</span><span class="tag">LIN Bus</span><span class="tag">AEC-Q100</span><span class="tag">SOT-23 MOSFET</span>
+      </div>
+      <div class="project-link"><a href="https://github.com/mgales14/bcm-rev4" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-id">PRJ-002 · FORD-EV</span>
+        <span class="project-status status-complete">VERIFIED ✓</span>
+      </div>
+      <h2 class="project-title">High-Voltage Battery Monitoring IC Board</h2>
+      <p class="project-org">Ford Motor Company · Electrification Platform</p>
+      <p class="project-desc">Designed the sensing and protection layer for a 400V battery pack BMS daughterboard. Implemented differential CAN-FD isolation, precision voltage divider chains, and over-temperature shutdown logic. AC sweep simulations confirmed sufficient phase margin on feedback loops. Reviewed against ISO 26262 ASIL-B requirements.</p>
+      <div class="project-tags">
+        <span class="tag">BMS</span><span class="tag">CAN-FD</span><span class="tag">AC Simulation</span><span class="tag">ISO 26262</span><span class="tag">400V Isolation</span><span class="tag">KiCAD 7</span>
+      </div>
+      <div class="project-link"><a href="https://github.com/mgales14/hv-bms-board" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-id">PRJ-003 · FORD-ADAS</span>
+        <span class="project-status status-active">IN REVIEW</span>
+      </div>
+      <h2 class="project-title">ADAS Sensor Fusion Power Distribution Board</h2>
+      <p class="project-org">Ford Motor Company · Advanced Driver Assistance</p>
+      <p class="project-desc">Power distribution board managing sequenced rails for radar, lidar, and camera sensor clusters. Designed multi-phase buck converters and conducted DC operating-point simulations to validate load regulation. Impedance-controlled differential pairs routed for 2.5 Gbps SerDes signals. Layout optimized for EMI compliance under CISPR 25.</p>
+      <div class="project-tags">
+        <span class="tag">Multi-phase Buck</span><span class="tag">SerDes 2.5G</span><span class="tag">CISPR 25</span><span class="tag">Power Sequencing</span><span class="tag">SPICE DC</span><span class="tag">8-layer PCB</span>
+      </div>
+      <div class="project-link"><a href="https://github.com/mgales14/adas-power-dist" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-id">PRJ-004 · OPEN SOURCE</span>
+        <span class="project-status status-complete">VERIFIED ✓</span>
+      </div>
+      <h2 class="project-title">CanScope — Open-Source CAN Bus Analyzer</h2>
+      <p class="project-org">Personal Project · github.com/mgales14/canscope</p>
+      <p class="project-desc">Fully open-source 2-layer CAN bus analyzer built in KiCAD. STM32G0 MCU decodes frames at 1 Mbps and streams over USB-C to a Python host application. SPICE models validated transceiver termination and signal reflection. Complete KiCAD project files, Gerbers, and BOM available on GitHub.</p>
+      <div class="project-tags">
+        <span class="tag">KiCAD Open Source</span><span class="tag">STM32G0</span><span class="tag">USB-C</span><span class="tag">CAN 1Mbps</span><span class="tag">2-layer</span><span class="tag">Python</span>
+      </div>
+      <div class="project-link"><a href="https://github.com/mgales14/canscope" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="contact-info">
+      <div>EMAIL &nbsp;·&nbsp; <a href="mailto:morgangales@icloud.com">morgangales@icloud.com</a></div>
+      <div>LINKEDIN &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/morgangales" target="_blank" rel="noopener">linkedin.com/in/morgangales</a></div>
+      <div>GITHUB &nbsp;·&nbsp; <a href="https://github.com/mgales14" target="_blank" rel="noopener">github.com/mgales14</a></div>
+    </div>
+    <div class="revision-box">
+      DOCUMENT NO: MG-PORT-2025<br>
+      REVISION: A<br>
+      FORMAT: PORTFOLIO / WEB<br>
+      CLASSIFICATION: PUBLIC
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
